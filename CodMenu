@@ -1,0 +1,146 @@
+#include <stdio.h>
+#define max 10  
+typedef struct fila
+{
+    int inicio;
+    int fim;
+    int vetor[max]
+} Fila;
+
+Fila inicializaFila()
+{
+    Fila q;
+    q.inicio = 0;
+    q.fim = 0;
+    
+    return q;
+}
+int filaVazia(Fila q)
+{
+    return q.inicio == q.fim;
+}
+
+int filaCheia(Fila q)
+{
+    return (q.fim + 1) == q.inicio;
+}
+
+void enfileirar(Fila *q, int valor, int *erro)
+{
+    if (filaCheia(*q))
+    {
+        *erro = 1; 
+        printf ("\n A fila está cheia.\n");
+        return; 
+    }
+    else
+    {
+        q->vetor[q->fim] = valor;
+        q->fim++;
+        *erro = 0; 
+        printf (" \n %d Enfileirado com Sucesso\n", valor); 
+    }
+}
+int desenfileirar(Fila *q, int *erro)
+{
+    if (filaVazia(*q))
+    {
+        *erro = 1; 
+        printf ("\n Fila vazia. \n");
+        return -1;
+    }
+    else
+    {
+      
+        int valor = q->vetor[q->inicio];
+        q->inicio++;
+        *erro = 0; 
+        return valor;
+        printf ("\n %d Foi desenfileirado. \n", valor);
+    }
+}
+void mostraFila(Fila q)
+{
+    int i = q.inicio;
+    printf("\nFila: ");
+    while (i != q.fim)
+    {
+        printf("%d ", q.vetor[i]);
+        
+        i++;
+    }
+    printf("\n");
+} 
+
+void encontrarElemento(Fila *q, int elemento)
+{
+    int count = 0;
+    int i = q->inicio;
+    printf("\nFila: ");
+    while (i != q->fim)
+    {
+        if (elemento == q->vetor[i])
+        {
+            count++;
+        }
+        /*i = (i + 1) % max;*/
+        i++;
+    }
+    printf("O Elemento %d aparece %d vezes na Fila", elemento, count);
+    printf("\n");
+}
+
+int main()
+{
+     Fila q = inicializarFila(); 
+    int erro, i;
+    int elemento, valor;
+
+    do {
+        printf("\n===== MENU DA FILA =====\n");
+        printf("1. Enfileirar elemento\n");
+        printf("2. Desenfileirar elemento\n");
+        printf("3. Mostrar conteúdo da fila\n");
+        printf("4. Encontrar elemento na fila\n");
+        printf("0. Sair\n");
+        printf("=========================\n");
+        printf("Escolha uma opção: \n");
+        scanf("%d", &elemento);
+        
+
+        switch (elemento) {
+            case 1:
+                printf("Digite o valor para enfileirar: ");
+                scanf("%d", &valor);
+                enfileirar (&q, valor, &erro);
+                break;
+
+            case 2
+                printf("Digite o valor para desenfileirar: ");
+                scanf("%d", &valor);
+                desenfileirar (&q, valor, &erro);
+              break;
+
+            case 3:
+                mostraFila(q);
+                break;
+
+            case 4:
+                printf("Digite o valor para procurar: ");
+                scanf("%d", &valor);
+       encontrarElemento(&q, valor);
+                break;
+
+            case 0:
+                printf("\nFim do programa...\n");
+                break;
+
+            default:
+                printf("\n Opção inválida! Tente novamente.\n");
+        }
+
+    } while (elemento != 0);
+
+    
+    return 0;
+}
